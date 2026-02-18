@@ -1,0 +1,10 @@
+node_modules
+dist/
+dist-electron/
+release/
+tsconfig.node.tsbuildinfo
+.env
+*.log
+*.exe
+*.blockmap
+*.asar

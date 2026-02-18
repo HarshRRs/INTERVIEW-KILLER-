@@ -1,0 +1,51 @@
+.ocr-status {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+}
+
+.ocr-status-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(0, 0, 0, 0.8);
+  border: 1px solid rgba(0, 255, 65, 0.5);
+  border-radius: 8px;
+  padding: 10px 16px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.ocr-status-item.selecting {
+  border-color: rgba(0, 255, 65, 0.7);
+}
+
+.ocr-status-item.processing {
+  border-color: rgba(0, 200, 255, 0.7);
+}
+
+.ocr-status-item.error {
+  border-color: rgba(255, 100, 100, 0.7);
+  color: rgba(255, 150, 150, 0.9);
+}
+
+.ocr-icon {
+  font-size: 16px;
+}
+
+.ocr-spinner {
+  width: 14px;
+  height: 14px;
+  border: 2px solid rgba(0, 200, 255, 0.3);
+  border-top-color: rgba(0, 200, 255, 1);
+  border-radius: 50%;
+  animation: ocr-spin 0.8s linear infinite;
+}
+
+@keyframes ocr-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

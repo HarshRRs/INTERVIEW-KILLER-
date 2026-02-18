@@ -1,0 +1,59 @@
+PAGE 1: PRODUCT VISION & USER EXPERIENCE
+Project: Interview Copilot (The Market Killer)
+1. The Vision
+Build a stealth, desktop-native AI companion that provides a 100x advantage to candidates. Unlike existing "copilots" that are slow, noticeable, or generic, this app is invisible, context-aware, and predictive. It doesn't just answer questions; it simulates your own brain by using your real resume and the specific job description.
+
+2. How It Looks (UI/UX)
+Stealth Overlay: A frameless, semi-transparent window that docks right below your camera.
+Glassmorphism Aesthetic: Dark mode with backdrop blur. High-end, premium feel.
+Dynamic Visuals: Subtle neon green pulse when listening; typing animation for AI responses.
+Invisible Mode: Completely disappears from screen-sharing (using Electron Content Protection).
+Control Center: Access via System Tray only—no taskbar icon to reveal the app.
+3. Core "Market Killing" Features
+Context-First AI: Upload your Resume/CV and the Job Description once. The AI weaves your real achievements into every answer. No more generic ChatGPT-style responses.
+Screen-Aware Coding: Press a toggle, and the app "reads" the coding problem on your screen (OCR). It gives you the logic, the code, and the complexity analysis instantly.
+Predictive Follow-up: While you are reading an answer, the AI pre-generates the 3 most likely follow-up questions. You stay 3 steps ahead of the interviewer.
+Stealth Activation: Activate/Deactivate instantly with a custom global hotkey (e.g., Ctrl+Shift+I).
+Analytics Dashboard: After the call, get a full transcript and a performance review: "You were strong on technicals, but sounded hesitant on leadership questions."
+4. Competitive Strategy
+Price: 100% Free/Self-hosted vs. Competitors' $200+/year.
+Speed: < 2s response time vs. Competitors' 5-10s lag.
+Stealth: Hard-coded anti-detection vs. Competitors' browser extensions that are easily spot
+
+PAGE 2: TECHNICAL SPECIFICATION & ARCHITECTURE
+Project: Interview Copilot (The Market Killer)
+1. The Technology Stack
+Desktop Engine: Electron 33 (JavaScript/Node.js). Allows deep OS integration (Shortcuts, Tray, Audio).
+Audio Pipeline: desktopCapturer (Node) + Web Audio API (Frontend). Captures both your mic and the interviewer's output (Zoom/Teams/Chrome).
+Speech-to-Text (STT):
+Option A (Free): Chromium Web Speech API (Built-in).
+Option B (Pro): Deepgram WebSocket Streaming (Ultra-low latency).
+AI Engine (The Brain): Google Gemini 1.5/2.0 API.
+Why Gemini? 1M token window allows us to send the entire resume and job description as context for every single question without losing detail.
+Vision (OCR): Tesseract.js for reading screen content during live coding.
+2. The Power Prompt (The Secret Sauce)
+The backend doesn't just send the question. It sends a "Golden Prompt":
+
+text
+System: You are an elite interview coach. I am applying for [JOB_TITLE] at [COMPANY].
+Context: Here is my resume: [RESUME_TEXT]. Here is the job description: [JD_TEXT].
+Task: Answer the user's question concisely (<100 words). 
+Tone: Professional, confident, and natural. 
+Requirement: Use a specific project from my resume to back up the answer.
+Question: [DETECTED_TRANSCRIPT]
+3. Backend & Frontend Logic
+Frontend (Overlay Engine)
+Low-Level IPC: Uses Electron's Inter-Process Communication (IPC) to pass audio bits from main to renderer for real-time visualization.
+Z-Index Mastery: Stays above all applications (inclusive of full-screen Chrome/Zoom).
+Input Management: Click-through enabled by default (setIgnoreMouseEvents) so you don't accidentally click the app during the interview.
+Backend (Processing Engine)
+Stream Management: Simultaneously listens, segments sentences, and invokes the AI as soon as a question mark is detected.
+Memory Buffer: Stores the last 10 minutes of conversation to maintain coherence.
+Security: API keys are stored in the local encrypted Electron Store.
+4. Development Milestones
+Phase 1: Electron Scaffold + Transparent Overlay + System Tray.
+Phase 2: Global Shortcut Registry + Audio Capture Pipe.
+Phase 3: Gemini API Integration + Context Engine (Resume Loader).
+Phase 4: Stealth OCR (Screen Reading) + Follow-up Prediction.
+Phase 5: Polishing & Packaging (Windows Installer).
+

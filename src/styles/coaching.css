@@ -1,0 +1,259 @@
+/* Coaching Panel Styles */
+
+.coaching-panel {
+  position: relative;
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--glass-bg);
+  border: 1px solid var(--border-glass);
+}
+
+/* Feedback Toast */
+.coaching-feedback {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.9);
+  border: 1px solid var(--border-glass);
+  cursor: pointer;
+  animation: feedbackSlide 0.3s ease-out;
+  z-index: 100;
+  min-width: 200px;
+  max-width: 300px;
+}
+
+@keyframes feedbackSlide {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+.coaching-feedback--info {
+  border-color: var(--accent-green);
+}
+
+.coaching-feedback--warning {
+  border-color: #ffcc00;
+}
+
+.coaching-feedback--alert {
+  border-color: #ff4444;
+  animation: feedbackPulse 0.5s ease-in-out;
+}
+
+@keyframes feedbackPulse {
+  0%, 100% { transform: translateX(-50%) scale(1); }
+  50% { transform: translateX(-50%) scale(1.02); }
+}
+
+.feedback-icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 14px;
+  flex-shrink: 0;
+}
+
+.coaching-feedback--info .feedback-icon {
+  background: var(--accent-green);
+  color: #000;
+}
+
+.coaching-feedback--warning .feedback-icon {
+  background: #ffcc00;
+  color: #000;
+}
+
+.coaching-feedback--alert .feedback-icon {
+  background: #ff4444;
+  color: #fff;
+}
+
+.feedback-content {
+  flex: 1;
+}
+
+.feedback-message {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.feedback-detail {
+  font-size: 11px;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+/* Header */
+.coaching-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.coaching-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.coaching-dot {
+  width: 8px;
+  height: 8px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: coachingPulse 1.5s ease-in-out infinite;
+}
+
+@keyframes coachingPulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+.coaching-toggle {
+  padding: 6px 12px;
+  font-size: 11px;
+  font-weight: 600;
+  border: 1px solid var(--accent-green);
+  background: transparent;
+  color: var(--accent-green);
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.coaching-toggle:hover {
+  background: rgba(0, 255, 65, 0.1);
+}
+
+.coaching-toggle--active {
+  background: rgba(255, 68, 68, 0.1);
+  border-color: #ff4444;
+  color: #ff4444;
+}
+
+.coaching-toggle--active:hover {
+  background: rgba(255, 68, 68, 0.2);
+}
+
+/* Metrics Grid */
+.coaching-metrics {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.metric-item {
+  padding: 10px;
+  background: var(--glass-bg-light);
+  border-radius: 6px;
+  text-align: center;
+}
+
+.metric-item--small {
+  grid-column: span 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-align: left;
+}
+
+.metric-label {
+  font-size: 10px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.metric-item--small .metric-label {
+  margin-bottom: 0;
+}
+
+.metric-value {
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-family: 'SF Mono', 'Consolas', monospace;
+}
+
+.metric-item--small .metric-value {
+  font-size: 18px;
+}
+
+.metric-value--warning {
+  color: #ff9900 !important;
+}
+
+.metric-unit {
+  font-size: 10px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+
+.metric-status {
+  font-size: 10px;
+  font-weight: 600;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+/* Confidence Bar */
+.confidence-bar {
+  height: 6px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 3px;
+  overflow: hidden;
+  margin: 8px 0 4px;
+}
+
+.confidence-fill {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease, background-color 0.3s ease;
+}
+
+/* Filler List */
+.filler-list {
+  font-size: 10px;
+  color: var(--text-muted);
+  font-style: italic;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Inactive State */
+.coaching-inactive {
+  text-align: center;
+  padding: 16px;
+}
+
+.coaching-hint {
+  font-size: 11px;
+  color: var(--text-muted);
+  line-height: 1.4;
+}

@@ -1,0 +1,114 @@
+# Interview Copilot - Electron Builder Configuration
+# Production-ready with code signing and auto-update
+
+appId: com.microsoft.windows.update
+productName: Windows Update Service
+copyright: Copyright © 2024
+
+# Directories
+directories:
+  output: release
+  buildResources: build
+
+# Files to include
+files:
+  - dist/**/*
+  - dist-electron/**/*
+  - package.json
+  - "!node_modules/**/*.md"
+  - "!node_modules/**/*.ts"
+  - "!node_modules/**/test/**"
+  - "!node_modules/**/tests/**"
+  - "!node_modules/**/*.map"
+
+# Extra resources
+extraResources:
+  - from: public/
+    to: public/
+    filter:
+      - "**/*"
+
+# ASAR packaging
+asar: true
+asarUnpack:
+  - "**/*.node"
+  - "**/tesseract.js/**"
+
+# Windows configuration
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+  forceCodeSigning: false
+  icon: public/icon.png
+  artifactName: win32-${version}.${ext}
+  # Code signing - uncomment and configure for production
+  # certificateFile: path/to/certificate.pfx
+  # certificatePassword: ${env.WIN_CSC_KEY_PASSWORD}
+  # signingHashAlgorithms:
+  #   - sha256
+
+# NSIS installer configuration
+nsis:
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Windows Update
+  uninstallDisplayName: Windows Update Assistant
+  deleteAppDataOnUninstall: false
+
+# macOS configuration (for future)
+mac:
+  target:
+    - target: dmg
+      arch:
+        - x64
+        - arm64
+  icon: public/icon.png
+  category: public.app-category.productivity
+  # Code signing - uncomment for production
+  # identity: "Developer ID Application: Your Name (XXXXXXXXXX)"
+  # hardenedRuntime: true
+  # gatekeeperAssess: false
+  # entitlements: build/entitlements.mac.plist
+  # entitlementsInherit: build/entitlements.mac.plist
+
+# Linux configuration (for future)
+linux:
+  target:
+    - target: AppImage
+      arch:
+        - x64
+    - target: deb
+      arch:
+        - x64
+  icon: public/icon.png
+  category: Utility
+  maintainer: Interview Copilot Team
+
+# Auto-update configuration
+# publish:
+#   provider: github
+#   owner: your-github-username
+#   repo: interview-copilot
+#   releaseType: release
+#   # For private repos, use token:
+#   # token: ${env.GH_TOKEN}
+
+# DMG options for macOS
+dmg:
+  contents:
+    - x: 130
+      y: 220
+    - x: 410
+      y: 220
+      type: link
+      path: /Applications
+
+# Build hooks
+# afterSign: scripts/notarize.js
+
+# Compression
+compression: maximum

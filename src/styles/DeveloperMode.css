@@ -1,0 +1,116 @@
+/* Developer Mode & Code Block Styles */
+
+.hud-actions {
+    display: flex;
+    gap: 8px;
+    margin: 0 12px;
+}
+
+.hud-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    padding: 6px 12px;
+    color: var(--text-secondary);
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    position: relative;
+    overflow: hidden;
+}
+
+.hud-btn:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(255, 255, 255, 0.2);
+    color: var(--text-primary);
+}
+
+.hud-btn.active {
+    background: rgba(0, 242, 255, 0.08);
+    border-color: rgba(0, 242, 255, 0.4);
+    color: var(--accent-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 255, 0.1);
+}
+
+.hud-btn .icon {
+    font-family: 'Fira Code', monospace;
+    font-size: 14px;
+    color: var(--accent-cyan);
+}
+
+.neon-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-cyan);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-cyan-glow);
+    margin-left: 2px;
+}
+
+.neon-dot.pulse {
+    animation: neon-pulse 1.5s infinite;
+}
+
+@keyframes neon-pulse {
+    0% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 5px var(--accent-cyan-glow);
+    }
+
+    50% {
+        transform: scale(1.5);
+        opacity: 0.5;
+        box-shadow: 0 0 15px var(--accent-cyan-glow);
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+        box-shadow: 0 0 5px var(--accent-cyan-glow);
+    }
+}
+
+/* AI Answer Panel Code Blocks */
+.code-block-container {
+    margin: 12px 0;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    overflow: hidden;
+    font-family: 'Fira Code', 'Cascadia Code', monospace;
+}
+
+.code-lang {
+    background: rgba(255, 255, 255, 0.05);
+    padding: 4px 12px;
+    font-size: 10px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.code-block {
+    margin: 0;
+    padding: 12px;
+    overflow-x: auto;
+    font-size: 12px;
+    line-height: 1.5;
+    color: #e6edf3;
+    background: transparent;
+}
+
+.code-block::-webkit-scrollbar {
+    height: 4px;
+}
+
+.code-block::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 2px;
+}

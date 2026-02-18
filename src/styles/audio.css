@@ -1,0 +1,342 @@
+/* Audio Controls */
+.audio-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.audio-controls-row {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.source-selector {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.source-selector label {
+  font-size: 11px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.audio-source-dropdown {
+  background: var(--glass-bg-light);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-primary);
+  font-size: 13px;
+  cursor: pointer;
+  outline: none;
+  transition: border-color 0.2s;
+  flex: 1;
+}
+
+.audio-source-dropdown:hover:not(:disabled) {
+  border-color: var(--accent-green);
+}
+
+.audio-source-dropdown:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.audio-source-dropdown option {
+  background: var(--primary-bg);
+  color: var(--text-primary);
+}
+
+.refresh-btn {
+  background: var(--glass-bg-light);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+.refresh-btn:hover:not(:disabled) {
+  background: var(--accent-green);
+  color: var(--primary-bg);
+  border-color: var(--accent-green);
+}
+
+.refresh-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Mic Toggle */
+.mic-toggle {
+  display: flex;
+  align-items: center;
+}
+
+.toggle-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  padding: 8px 12px;
+  background: var(--glass-bg-light);
+  border: 1px solid var(--border-glass);
+  border-radius: 6px;
+  font-size: 13px;
+  color: var(--text-secondary);
+  transition: all 0.2s;
+}
+
+.toggle-label:hover {
+  border-color: var(--accent-green);
+}
+
+.toggle-label input {
+  display: none;
+}
+
+.toggle-label input:checked + .mic-icon {
+  color: var(--accent-green);
+  text-shadow: 0 0 8px var(--accent-green-glow);
+}
+
+.mic-icon {
+  font-size: 14px;
+  transition: all 0.2s;
+}
+
+/* Capture Button */
+.capture-btn {
+  background: var(--accent-green);
+  border: none;
+  border-radius: 8px;
+  padding: 12px 20px;
+  color: var(--primary-bg);
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s;
+}
+
+.capture-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px var(--accent-green-glow);
+}
+
+.capture-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.capture-btn.capturing {
+  background: #ff4444;
+  animation: pulse-red 2s infinite;
+}
+
+@keyframes pulse-red {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(255, 68, 68, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(255, 68, 68, 0);
+  }
+}
+
+.recording-dot {
+  width: 8px;
+  height: 8px;
+  background: white;
+  border-radius: 50%;
+  animation: blink 1s infinite;
+}
+
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.3; }
+}
+
+.audio-error {
+  background: rgba(255, 68, 68, 0.2);
+  border: 1px solid rgba(255, 68, 68, 0.5);
+  border-radius: 6px;
+  padding: 8px 12px;
+  color: #ff6b6b;
+  font-size: 12px;
+}
+
+/* Audio Visualizer */
+.audio-visualizer {
+  position: relative;
+  background: var(--glass-bg-light);
+  border: 1px solid var(--border-glass);
+  border-radius: 8px;
+  overflow: hidden;
+  min-height: 60px;
+}
+
+.audio-visualizer.active {
+  border-color: var(--accent-green);
+  box-shadow: 0 0 10px var(--accent-green-glow);
+}
+
+.waveform-canvas {
+  display: block;
+  width: 100%;
+  height: 60px;
+}
+
+.visualizer-placeholder {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+/* Transcript Display */
+.transcript-display {
+  display: flex;
+  flex-direction: column;
+  min-height: 120px;
+  max-height: 200px;
+}
+
+.transcript-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.listening-badge {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--accent-green);
+  font-size: 11px;
+}
+
+.listening-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: neon-pulse 1.5s ease-in-out infinite;
+}
+
+.transcript-content {
+  flex: 1;
+  overflow-y: auto;
+  padding-right: 8px;
+}
+
+.transcript-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+.transcript-content::-webkit-scrollbar-track {
+  background: var(--glass-bg-light);
+  border-radius: 2px;
+}
+
+.transcript-content::-webkit-scrollbar-thumb {
+  background: var(--border-glass);
+  border-radius: 2px;
+}
+
+.transcript-content::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
+
+.transcript-empty {
+  color: var(--text-muted);
+  font-size: 13px;
+  text-align: center;
+  padding: 20px 0;
+}
+
+.transcript-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 6px 0;
+  font-size: 13px;
+  line-height: 1.4;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.transcript-line:last-child {
+  border-bottom: none;
+}
+
+.transcript-line.question {
+  background: rgba(255, 193, 7, 0.1);
+  border-left: 3px solid #ffc107;
+  padding-left: 8px;
+  margin-left: -8px;
+  border-radius: 0 4px 4px 0;
+}
+
+.transcript-line.interim {
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.transcript-time {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-family: 'Consolas', 'Monaco', monospace;
+  white-space: nowrap;
+}
+
+.question-icon {
+  flex-shrink: 0;
+}
+
+.transcript-text {
+  color: var(--text-primary);
+  flex: 1;
+}
+
+/* Typing indicator in transcript */
+.transcript-line .typing-indicator {
+  display: flex;
+  gap: 2px;
+  margin-left: 8px;
+}
+
+.transcript-line .typing-indicator span {
+  width: 4px;
+  height: 4px;
+  background: var(--accent-green);
+  border-radius: 50%;
+  animation: typing-dot 1s infinite;
+}
+
+.transcript-line .typing-indicator span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.transcript-line .typing-indicator span:nth-child(3) {
+  animation-delay: 0.4s;
+}
